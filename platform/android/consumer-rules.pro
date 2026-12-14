@@ -1,0 +1,3 @@
+-keep class org.huxerui.lib.systemshare.SystemShareModule { *; }
+-keep class org.huxerui.lib.systemshare.SystemShareModule$WindowFactory { *; }
+-keep class org.huxerui.lib.systemshare.ShareFileProvider { *; }

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SystemShare Preview
+Exec=example_system_share
+Icon=example_system_share
+Categories=Utility;
+Terminal=false
