@@ -19,7 +19,7 @@ namespace = "huxerui::systemshare"
 # cpp_modules_gen = true
 
 [dependencies]
-huxerui.huxerui = "0.7.0"
+huxerui.huxerui = "0.9.0"
 
 [targets.huxerui_systemshare]
 kind = "lib"
