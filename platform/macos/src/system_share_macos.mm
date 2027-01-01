@@ -7,6 +7,7 @@
 
 #include <atomic>
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -44,9 +45,8 @@ std::string FromNSString(NSString* value) {
 @end
 
 @implementation HUXSystemShareMacDelegate {
-  huxerui::CallbackCompletion<
-      huxerui::systemshare::ShareResult<huxerui::systemshare::ShareOutcome>>
-      completion_;
+  std::optional<huxerui::CallbackCompletion<
+      huxerui::systemshare::ShareResult<huxerui::systemshare::ShareOutcome>>> completion_;
   std::shared_ptr<huxerui::systemshare::detail::StagingSession> staging_;
   std::atomic<bool> settled_;
   HUXSystemShareMacDelegate* selfRetain_;
@@ -59,7 +59,7 @@ std::string FromNSString(NSString* value) {
                            subject:(nullable NSString*)subject {
   self = [super init];
   if (self) {
-    completion_ = std::move(completion);
+    completion_.emplace(std::move(completion));
     staging_ = std::move(staging);
     _shareSubject = [subject copy];
     settled_.store(false);
@@ -77,7 +77,7 @@ std::string FromNSString(NSString* value) {
   }
   self.picker.delegate = nil;
   self.picker = nil;
-  completion_.Complete(std::move(result));
+  completion_->Complete(std::move(result));
   selfRetain_ = nil;
 }
 
